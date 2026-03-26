@@ -1,0 +1,29 @@
+@font-face {
+ font-family: 'p5f';
+ src: url('p5hatty.ttf')
+}
+
+body{
+    font-family: 'p5f', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    background-image: url(https://atlus.com/wp-content/uploads/2021/09/P25_DigitalWallpaper_Desktop_Desktopv2-1.png); /*a imagem era para ser essa, mas o computador da escola nao carrega ela*/
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    align-items: center;
+    align-self: center;
+    align-content: center;
+    text-align: center;
+    transform: scale(1.5); 
+    overflow-x: hidden; 
+    overflow-y: auto; 
+    padding-top: 30vw;
+    color: white;
+    -webkit-text-stroke: 0.6px black;
+    
+}
+img{
+    width: 40%;
+    height: auto;
+}
+

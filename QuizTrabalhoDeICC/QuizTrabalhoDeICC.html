@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="QuizTrabalhoDeICC.css">
+    <link rel="icon" href="pngegg.png" type="image/x-icon">
+    <title>Persona Quiz</title>
+</head>
+<body>
+    <div class="audio-player">
+        <audio id="audio" autoplay controls loop>
+            <source src="1-09._Beneath_the_Mask_-instrumental_version-.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    de start na musica pra ela tocar no back ground <br>
+    <h1>Bem-vindo ao quiz de Persona</h1>
+    <h3>Quiz feito para testar seus conhecimentos sobre a serie de jogos Persona</h3>
+    
+    <form>
+        <img src="74d3b2328adadbd5c9740b050d0a333c.png" alt="titulo persona 1"> <br>
+        Pergunta numero 1) Qual genero de gameplay os jogos de Persona se encaixam?<br>
+        <input type="radio" name="p1" value="0"> Beat em up <br>
+        <input type="radio" name="p1" value="1"> JRPG <br>
+        <input type="radio" name="p1" value="0"> Life sim <br>
+        <br>
+        <img src="Persona_2_logo_(PSP).svg.png" alt="titulo persona 2"> <br>
+        Pergunta numero 2) Como se chama o nome do lugar em que os protagonistas ganham os seus poderes? <br>
+        <input type="radio" name="p2" value="1"> Quarto de veludo<br>
+        <input type="radio" name="p2" value="0"> Torre dos sonhos<br>
+        <input type="radio" name="p2" value="0"> Castelo pacifico<br>
+        <br>
+        <br>
+        <img src="2751fae77b24c37382cf6464173d145e.png" alt="persona 3 logo"> <br> <br>
+        Pergunta numero 3) Qual e o nome do persona principal do Makoto Yuki, personagem principal de Persona 3? <br>
+        <input type="radio" name="p3" value="0"> Izanagi<br>
+        <input type="radio" name="p3" value="0"> Jiraiya<br>
+        <input type="radio" name="p3" value="1"> Orpheus<br>
+        <img src="1920x1080_P4G_LOGO_EN-a3b7138c5ba261b4119b.png" alt="persona 4 logo"> <br>
+        Pergunta numero 4) Qual e a comida favorita do Goro Akechi? <br>
+        <input type="radio" name="p4" value="0"> Takoyakis apimentados<br>
+        <input type="radio" name="p4" value="1"> Panquecas deliciosas <br>
+        <input type="radio" name="p4" value="0"> Repolho do junes<br>
+        <img src="Persona-5-Logo.png" alt="persona 5"><br>
+        Pergunta numero 5) Como se chama o lugar em que Persona 4 se passa? <br>
+        <input type="radio" name="p5" value="0"> Tokyo<br>
+        <input type="radio" name="p5" value="0"> Gekkoukan <br>
+        <input type="radio" name="p5" value="1"> Inaba<br>
+        <br>
+        <button type="button" onclick="quiz(p1.value,p2.value,p3.value,p4.value,p5.value)">Conferir respostas</button>
+    </form>
+    
+    <h2 id="result">Seu resultado vai aparecer aqui</h2>
+    
+    <div id="gif-search">
+    <h2>GIFs de persona</h2>
+    <input type="text" id="gif-query" placeholder="Digite sua busca de GIFs" />
+    <button onclick="searchGifs()">Buscar GIFs</button>
+    <div id="gif-container"></div>
+    </div>
+
+<script>
+    
+    function quiz (p1, p2, p3, p4, p5){ /*P5 é uma forma de abreviar Persona 5, na verdade é uma forma de abreviar todos os jogos, do P1 até P5*/
+        p1 = Number (p1)
+        p2 = Number (p2)
+        p3 = Number (p3)
+        p4 = Number (p4)
+        p5 = Number (p5)
+        result = p1+p2+p3+p4+p5
+        h2 = document.getElementById("result")
+        if(result==5){
+            h2.innerHTML = "Voce respondeu todas as perguntas corretamente! Isso te garante o incrivel poder da Wild Card!"
+            h2.style.color = "blue"
+        }
+        else if(result==4){
+            h2.innerHTML = "Com quatro acertos voce desperta um poder incrivel, Uma persona!"
+            h2.style.color = "green"
+        }
+        else if(result==3){
+            h2.innerHTML = "Tres acertos, otimo para desbloquear um novo social link"
+            h2.style.color = "purple"
+        }
+        else if(result==2){
+            h2.innerHTML = "Duas respostas acertadas, o suficiente pra ser um NPC"
+            h2.style.color = "yellow"
+        }
+        else if(result==1){
+            h2.innerHTML = "Apenas uma? Se pelo menos for uma shadow fazendo esse quiz, eu acredito"
+            h2.style.color = "orangered"
+        }
+        else{
+            h2.innerHTML = "Nenhum unico acerto?? Deve ser um NOOB nao e possivel!"
+            h2.style.color = "red"
+        }
+    }
+
+    
+    function searchGifs() { /*essa é a API que eu tinha colocado antes de apresentar o trabalho*/
+        const query = document.getElementById("gif-query").value;
+        const apiKey = 'NPdCrWhKtMymQoP3LNL1frpiZqFDr8zh';  
+        const url = `https://api.giphy.com/v1/gifs/search?api_key=${apiKey}&q=${query}&limit=5`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                const gifContainer = document.getElementById("gif-container");
+                gifContainer.innerHTML = "";  
+
+                
+                data.data.forEach(gif => {
+                    const imgElement = document.createElement('img');
+                    imgElement.src = gif.images.fixed_height.url;
+                    imgElement.alt = "GIF do Giphy";
+                    imgElement.style.width = "200px";
+                    gifContainer.appendChild(imgElement);
+                });
+            })
+            .catch(error => {
+                console.error("Erro ao buscar GIFs:", error);
+            });
+    }
+</script>
+</body>
+</html>
+<!--0 = NOOB
+1 = Shadow
+2 = NPC
+3 = Social link
+4 = Persona user
+5 = Wild card user-->
+
+<!--Nome: Beno
+Turma: DS112
+Numero: 2-->
